@@ -36,12 +36,13 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_simtrial_rpwexp_inverse_cdf_cpp", (DL_FUNC) &_simtrial_rpwexp_inverse_cdf_cpp, 2},
-    {"_simtrial_rpwexp_naive_cpp", (DL_FUNC) &_simtrial_rpwexp_naive_cpp, 2},
+    {"_simtrial_rpwexp_inverse_cdf_cpp", (DL_FUNC) (RCPP_FUNC) &_simtrial_rpwexp_inverse_cdf_cpp, 2},
+    {"_simtrial_rpwexp_naive_cpp", (DL_FUNC) (RCPP_FUNC) &_simtrial_rpwexp_naive_cpp, 2},
     {NULL, NULL, 0}
 };
 
 RcppExport void R_init_simtrial(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
+    R_forceSymbols(dll, TRUE);
 }
